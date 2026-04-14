@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Direct Question</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffebee 0%, #f8bbd9 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        h1 {
+            font-size: 4rem;
+            color: #c2185b;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        button {
+            padding: 1rem 2rem;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+        #yesBtn {
+            background: #4caf50;
+            color: white;
+            font-weight: bold;
+            width: 200px;
+            box-shadow: 0 8px 16px rgba(76, 175, 80, 0.3);
+        }
+        #yesBtn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        #noBtn {
+            background: #f44336;
+            color: white;
+            width: 150px;
+            box-shadow: 0 8px 16px rgba(244, 67, 54, 0.3);
+        }
+        #noBtn:hover {
+            background: #da190b;
+        }
+        .success-page, .error-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffebee 0%, #f8bbd9 100%);
+            z-index: 100;
+        }
+        .hearts {
+            font-size: 5rem;
+            animation: float 2s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .back-btn {
+            background: #2196f3;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+        }
+@media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            button { font-size: 1.2rem; padding: 0.8rem 1.5rem; }
+            #yesBtn { width: 160px; }
+            #noBtn { width: 120px; }
+            .success-page h1, .error-page h1 { font-size: 2rem; }
+            .hearts { font-size: 3.5rem; }
+            .back-btn { font-size: 1rem; padding: 0.6rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Do you love me?</h1>
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <!-- Success Page -->
+    <div id="successPage" class="success-page">
+        <div class="hearts">💖 💕 💗 💖</div>
+        <h1 style="color: #4caf50; font-size: 3rem;">Congratulations! You made the right choice!</h1>
+    </div>
+
+    <!-- Error Page -->
+    <div id="errorPage" class="error-page">
+        <h1 style="color: #f44336; font-size: 2.5rem;">STILL ... YOU LOVE ME.</h1>
+        <button class="back-btn" onclick="resetPage()">Back</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const successPage = document.getElementById('successPage');
+        const errorPage = document.getElementById('errorPage');
+
+        // Move No button on mouse enter or touch start
+        function moveNoButton() {
+            const maxX = window.innerWidth - 150;
+            const maxY = window.innerHeight - 100;
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+
+        // Yes button click
+        yesBtn.addEventListener('click', () => {
+            document.querySelectorAll('body > *:not(#successPage)').forEach(el => el.style.display = 'none');
+            successPage.style.display = 'flex';
+        });
+
+        // No button click (fallback)
+        noBtn.addEventListener('click', () => {
+            document.querySelectorAll('body > *:not(#errorPage)').forEach(el => el.style.display = 'none');
+            errorPage.style.display = 'flex';
+        });
+
+        // Reset function for back button
+        function resetPage() {
+            successPage.style.display = 'none';
+            errorPage.style.display = 'none';
+            document.querySelectorAll('body > *').forEach(el => {
+                if (el.id !== 'successPage' && el.id !== 'errorPage') {
+                    el.style.display = '';
+                }
+            });
+            noBtn.style.position = 'relative';
+            noBtn.style.left = '';
+            noBtn.style.top = '';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
